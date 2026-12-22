@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Компотная мастерская — бизнес-кейс</title>
+<meta name="description" content="Бизнес-статистика и логистика производства сухой компотной смеси">
+<style>
+:root{--ink:#172a3a;--muted:#617487;--blue:#147fa8;--cyan:#46c3d8;--pale:#eaf7fb;--line:#d8e8ee;--bg:#f5f9fb;--white:#fff;--lime:#d9f2d8;--shadow:0 18px 50px #17384d12}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.top{position:sticky;top:0;z-index:10;background:#ffffffeb;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;letter-spacing:-.04em}.brand i{font-style:normal;color:var(--blue)}.links{display:flex;gap:20px;align-items:center;font-size:13px;color:var(--muted)}.links a{text-decoration:none}.links a:hover{color:var(--blue)}.pill{background:var(--ink);color:white!important;padding:9px 14px;border-radius:99px}
+main{max-width:1180px;margin:auto;padding:30px 24px 80px}.hero{position:relative;overflow:hidden;border-radius:30px;padding:70px 64px;background:linear-gradient(120deg,#0d4565,#117fa5 58%,#42bfd3);color:white;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff35;border-radius:50%;right:-75px;top:-150px;box-shadow:0 0 0 45px #ffffff0b,0 0 0 95px #ffffff09}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800;color:#a9eff7}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.055em;max-width:760px;margin:18px 0}.hero p{max-width:640px;color:#d9f4f8;font-size:17px}.hero .meta{font-size:13px;color:#c3e8ef;margin-top:30px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:750;background:white;color:#0c5575}.btn.alt{background:#ffffff1a;color:white;border:1px solid #ffffff55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 62px}.kpi,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.kpi small{display:block;color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:clamp(22px,3vw,30px);letter-spacing:-.04em;margin-top:5px}.kpi em{font-style:normal;color:var(--blue);font-size:12px}
+section{margin:64px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}.tag{color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.045em;margin:8px 0}.section-head p{max-width:470px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.grid.two{grid-template-columns:repeat(2,1fr)}.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}.card p{margin:0;color:var(--muted)}.number{font-size:12px;color:var(--blue);font-weight:850}.big{font-size:28px;font-weight:850;letter-spacing:-.04em;margin:8px 0}.note{border-left:4px solid var(--cyan);background:#eaf7fb;border-radius:0 14px 14px 0;padding:17px 20px;margin-top:16px;color:#24475b}.note strong{color:var(--ink)}
+.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;min-width:650px;font-size:14px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line)}th{background:#eaf6fa;color:#31556a;font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}.barlist{display:grid;gap:14px}.barrow{display:grid;grid-template-columns:190px 1fr 70px;gap:12px;align-items:center;font-size:13px}.track{height:11px;border-radius:99px;background:#e8f0f3;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px}.barrow b{text-align:right;font-variant-numeric:tabular-nums}.split{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.statline{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.statline:last-child{border:0}.statline span{color:var(--muted)}.route{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.stop{background:#edf7fa;border:1px solid var(--line);padding:10px 13px;border-radius:10px;font-weight:700}.arrow{color:var(--blue);font-weight:900}.footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px}details+details{margin-top:10px}summary{cursor:pointer;font-weight:750}details p{color:var(--muted);margin:10px 0 0}.muted{color:var(--muted)}.highlight{background:var(--lime);padding:2px 7px;border-radius:6px}
+@media(max-width:850px){.links a:not(.pill){display:none}.hero{padding:48px 28px}.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:10px}}
+@media(max-width:560px){main{padding:18px 14px 55px}.hero{border-radius:22px;padding:38px 22px}.kpis,.grid,.grid.two{grid-template-columns:1fr}.barrow{grid-template-columns:110px 1fr 48px;font-size:11px}.kpi{padding:16px}.nav{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav"><div class="brand">КОМПОТ<i>.</i>ПРОЕКТ</div><div class="links"><a href="#assets">Основные фонды</a><a href="#logistics">Логистика</a><a href="#efficiency">Эффективность</a><a href="#working">Оборотные средства</a><a href="#team">Персонал</a><a class="pill" href="project.pdf" target="_blank">PDF проекта ↗</a></div></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">Бизнес-статистика · Логистика · Тюмень · 2026</div><h1>Производство сухой компотной смеси</h1><p>Экономическая модель небольшого пищевого цеха: оборудование, амортизация, логистика, использование ресурсов и резервы роста.</p><div class="meta">Осинцева Екатерина · Таран Мария · Горбачёва Елизавета · Добышева Ангелина<br>Группа Мен24.01</div><div class="actions"><a class="btn" href="#overview">Изучить проект ↓</a><a class="btn alt" href="project.pdf" target="_blank">Открыть исходную презентацию ↗</a></div></div>
+<div class="kpis" id="overview">
+<div class="kpi"><small>Первоначальная стоимость ОФ</small><strong>327 939 ₽</strong><em>9 объектов оборудования и оснащения</em></div>
+<div class="kpi"><small>Оценка доставки</small><strong>30 807 ₽</strong><em>До Тюмени, по расчёту проекта</em></div>
+<div class="kpi"><small>Себестоимость материалов</small><strong>45,96 ₽</strong><em>На упаковку 100 г</em></div>
+<div class="kpi"><small>Среднегодовые оборотные средства</small><strong>94 809 ₽</strong><em>Стартовая модель</em></div>
+</div>
+
+<section id="assets"><div class="section-head"><div><div class="tag">01 / Производственная база</div><h2>На чём строится производство</h2></div><p>Основная часть вложений приходится на технологическое оборудование. Активная часть основных фондов превышает три четверти общей стоимости.</p></div>
+<div class="grid">
+<div class="card"><div class="number">АКТИВНАЯ ЧАСТЬ</div><div class="big">256 564 ₽</div><p>78,24% стоимости основных фондов</p></div>
+<div class="card"><div class="number">ПАССИВНАЯ ЧАСТЬ</div><div class="big">71 375 ₽</div><p>21,76% стоимости основных фондов</p></div>
+<div class="card"><div class="number">ОБЩАЯ СТОИМОСТЬ</div><div class="big">327 939 ₽</div><p>Материальные основные фонды — 100%</p></div>
+</div>
+<div class="split" style="margin-top:16px"><div class="card"><h3>Структура основных фондов</h3><div class="barlist" style="margin-top:18px">
+<div class="barrow"><span>Машины и оборудование</span><div class="track"><div class="fill" style="width:68.16%"></div></div><b>68,16%</b></div>
+<div class="barrow"><span>Прочие ОФ</span><div class="track"><div class="fill" style="width:17.42%"></div></div><b>17,42%</b></div>
+<div class="barrow"><span>Производственный инвентарь</span><div class="track"><div class="fill" style="width:8.41%"></div></div><b>8,41%</b></div>
+<div class="barrow"><span>Хозяйственный инвентарь</span><div class="track"><div class="fill" style="width:4.34%"></div></div><b>4,34%</b></div>
+<div class="barrow"><span>Измерительные приборы</span><div class="track"><div class="fill" style="width:1.67%"></div></div><b>1,67%</b></div>
+</div></div><div class="card"><h3>Вывод по оснащению</h3><p>Доля активной части составляет 78,24%, то есть производство достаточно оснащено оборудованием. Все основные фонды отнесены к производственным и промышленно-производственным.</p><div class="note"><strong>Важно:</strong> помещение цеха площадью 55 м² находится в аренде, поэтому его стоимость в основных фондах не учитывается.</div></div></div>
+<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Объект / группа</th><th>Стоимость, ₽</th><th>Доля</th></tr></thead><tbody>
+<tr><td>Машины и оборудование</td><td>223 512,00</td><td>68,16%</td></tr><tr><td>Измерительные приборы</td><td>5 476,00</td><td>1,67%</td></tr><tr><td>Производственный инвентарь</td><td>27 576,00</td><td>8,41%</td></tr><tr><td>Складской инвентарь</td><td>14 248,00</td><td>4,34%</td></tr><tr><td>Инженерные системы и сети</td><td>22 824,26</td><td>6,96%</td></tr><tr><td>Улучшения помещений</td><td>34 302,87</td><td>10,46%</td></tr><tr><td><b>Итого</b></td><td><b>327 939,13</b></td><td><b>100%</b></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="equipment"><div class="section-head"><div><div class="tag">02 / Оборудование</div><h2>Комплект цеха</h2></div><p>В проекте предусмотрено девять позиций: от сушильного шкафа до вентиляции и зонирования помещения.</p></div>
+<div class="grid">
+<div class="card"><div class="number">ОС-01 · ОСНОВНОЕ</div><h3>Сушильный шкаф Abat ШС-32-2В-01</h3><div class="big">197 442 ₽</div><p>3,13 кВт · 230 В · 32 уровня · 30–85 °C</p></div>
+<div class="card"><div class="number">ОС-02</div><h3>Запайщик Foodatlas PFS-400 Pro</h3><div class="big">4 550 ₽</div><p>0,6 кВт · 220 В · металлический корпус</p></div>
+<div class="card"><div class="number">ОС-03</div><h3>Фасовочные весы МТ 1,5</h3><div class="big">4 500 ₽</div><p>220 В + аккумулятор · точность e=0,2/0,5 г</p></div>
+<div class="card"><div class="number">ОС-04</div><h3>Моечная ванна УЗНМ</h3><div class="big">12 197 ₽</div><p>1000×500 · нержавеющая сталь AISI 430</p></div>
+<div class="card"><div class="number">ОС-05</div><h3>Производственный стол УЗНМ</h3><div class="big">6 855 ₽</div><p>1000×600×860 · столешница из нержавеющей стали</p></div>
+<div class="card"><div class="number">ОС-06</div><h3>Складской стеллаж</h3><div class="big">10 736 ₽</div><p>800×500×1800 · четыре полки</p></div>
+<div class="card"><div class="number">ОС-07</div><h3>Канальный вентилятор VKK 160</h3><div class="big">7 890 ₽</div><p>0,12 кВт · до 700 м³/час (ориентир)</p></div>
+<div class="card"><div class="number">ОС-08</div><h3>Воздуховод D160 L3000</h3><div class="big">4 462 ₽</div><p>Оцинкованная сталь</p></div>
+<div class="card"><div class="number">ОС-09</div><h3>Перегородка ПВХ «Пегас»</h3><div class="big">26 000 ₽</div><p>Сэндвич-заполнение · зонирование цеха</p></div>
+</div>
+<div class="note">В презентации итог закупки оборудования указан как <strong>274 632 ₽</strong>. Стоимости выше воспроизводят перечень логистического задания.</div>
+</section>
+
+<section id="logistics"><div class="section-head"><div><div class="tag">03 / Логистика</div><h2>Поставщики и доставка</h2></div><p>Для сушильного оборудования сравнили три предложения. Выбран вариант Abat, поскольку опубликованы цена и технические характеристики.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Критерий</th><th>Abat</th><th>Сушильное Дело</th><th>Gruvior</th></tr></thead><tbody>
+<tr><td>Модель</td><td>Abat ШС-32-2В-01</td><td>Универсал СД-3</td><td>Gruvior СК-60</td></tr><tr><td>Город</td><td>Чебоксары</td><td>Санкт-Петербург (уточнить)</td><td>Ростов-на-Дону</td></tr><tr><td>Цена</td><td>197 442 ₽</td><td>Уточнить на сайте</td><td>298 000 ₽</td></tr><tr><td>Назначение</td><td>Пищевая сушка</td><td>Инфракрасная сушка</td><td>Конвективная сушка</td></tr><tr><td>Решение</td><td><span class="highlight">Выбран</span></td><td>Альтернатива</td><td>Альтернатива</td></tr>
+</tbody></table></div>
+<h3 style="margin:30px 0 12px">Три маршрутных варианта</h3>
+<div class="grid">
+<div class="card"><div class="number">МАРШРУТ 01 · ОСНОВНОЙ</div><div class="route"><span class="stop">Казань</span><span class="arrow">→</span><span class="stop">Дюртюли</span><span class="arrow">→</span><span class="stop">Екатеринбург</span></div><div class="big">1 346 км</div><p>Предпочтительный ориентир в исходном расчёте.</p></div>
+<div class="card"><div class="number">МАРШРУТ 02 · АЛЬТЕРНАТИВНЫЙ</div><div class="route"><span class="stop">Казань</span><span class="arrow">→</span><span class="stop">Уфа</span><span class="arrow">→</span><span class="stop">Челябинск</span></div><div class="big">≈ 1 518 км</div><p>Может оказаться длиннее основного варианта.</p></div>
+<div class="card"><div class="number">МАРШРУТ 03 · ОБЪЕЗДНОЙ</div><div class="route"><span class="stop">Йошкар-Ола</span><span class="arrow">→</span><span class="stop">Киров</span><span class="arrow">→</span><span class="stop">Пермь</span></div><div class="big">≈ 1 576 км</div><p>Дополнительные региональные дороги.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Смета доставки до Тюмени</h3><div class="big">30 807,13 ₽</div><p class="muted">Суммарная оценка тарифа, развоза и дополнительных услуг по девяти объектам.</p>
+<div class="table-wrap" style="margin-top:15px;box-shadow:none"><table><thead><tr><th>Объект</th><th>Маршрут</th><th>Тариф</th><th>Развоз</th><th>Доп. услуги</th><th>Всего</th></tr></thead><tbody>
+<tr><td>ОС-01</td><td>Чебоксары → Тюмень</td><td>9 430 ₽</td><td>2 400 ₽</td><td>200 ₽</td><td>12 030 ₽</td></tr>
+<tr><td>ОС-02</td><td>Челябинск → Тюмень</td><td>740 ₽</td><td>700 ₽</td><td>50 ₽</td><td>1 490 ₽</td></tr>
+<tr><td>ОС-03</td><td>По Тюмени</td><td>0 ₽</td><td>976 ₽</td><td>0 ₽</td><td>976 ₽</td></tr>
+<tr><td>ОС-04—ОС-06</td><td>Екатеринбург → Тюмень</td><td>1 362 ₽ × 3</td><td>2 100 ₽ × 3</td><td>50 ₽ × 3</td><td>3 512 ₽ × 3</td></tr>
+<tr><td>ОС-07</td><td>По Тюмени</td><td>0 ₽</td><td>1 281 ₽</td><td>112,87 ₽</td><td>1 393,87 ₽</td></tr>
+<tr><td>ОС-08</td><td>По Тюмени</td><td>0 ₽</td><td>1 527,44 ₽</td><td>550,95 ₽</td><td>2 078,39 ₽</td></tr>
+<tr><td>ОС-09</td><td>По Тюмени</td><td>0 ₽</td><td>1 751,92 ₽</td><td>550,95 ₽</td><td>2 302,87 ₽</td></tr>
+</tbody></table></div></div>
+<div class="grid two" style="margin-top:16px"><div class="card"><h3>Документы поставки</h3><p>Договор поставки · УПД / товарная накладная · паспорт и технические документы · доверенность.</p></div><div class="card"><h3>Документы перевозки</h3><p>Договор перевозки / заявка · транспортная накладная / ЭТрН · упаковочный лист · страховой полис при страховании.</p></div></div>
+<div class="note">Для сборного груза фактический путь выбирает перевозчик. Расстояния альтернативных маршрутов — оценка, а не тарифный расчёт.</div>
+</section>
+
+<section id="efficiency"><div class="section-head"><div><div class="tag">04 / Основные средства</div><h2>Амортизация и загрузка</h2></div><p>В расчёте применён линейный метод. Ввод и выбытие основных фондов в 2027 году не планируются.</p></div>
+<div class="grid">
+<div class="card"><div class="number">СРЕДНЕГОДОВАЯ СТОИМОСТЬ ОФ</div><div class="big">327 939,13 ₽</div><p>Ввод и выбытие за год — 0 ₽</p></div>
+<div class="card"><div class="number">ИЗНОС</div><div class="big">19,36%</div><p>Коэффициент годности — 80,64%</p></div>
+<div class="card"><div class="number">АМОРТИЗАЦИЯ В МЕСЯЦ</div><div class="big">5 290,13 ₽</div><p>Суммарно по девяти объектам</p></div>
+</div>
+<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Объект</th><th>Стоимость, ₽</th><th>СПИ, мес.</th><th>Амортизация в год, ₽</th></tr></thead><tbody>
+<tr><td>Сушильный шкаф Abat</td><td>217 472,00</td><td>61</td><td>42 781,38</td></tr><tr><td>Запайщик Foodatlas</td><td>6 040,00</td><td>37</td><td>1 958,92</td></tr><tr><td>Весы МТ 1,5</td><td>5 476,00</td><td>121</td><td>543,07</td></tr><tr><td>Моечная ванна УЗНМ</td><td>17 209,00</td><td>61</td><td>3 385,38</td></tr><tr><td>Производственный стол</td><td>10 367,00</td><td>61</td><td>2 039,41</td></tr><tr><td>Складской стеллаж</td><td>14 248,00</td><td>61</td><td>2 802,89</td></tr><tr><td>Вентилятор VKK 160</td><td>12 783,87</td><td>60</td><td>2 556,77</td></tr><tr><td>Воздуховод D160</td><td>10 040,39</td><td>181</td><td>665,66</td></tr><tr><td>Перегородка ПВХ</td><td>34 302,87</td><td>61</td><td>6 748,11</td></tr><tr><td><b>Итого по таблице</b></td><td><b>327 939,13</b></td><td>—</td><td><b>63 481,58</b></td></tr>
+</tbody></table></div>
+<div class="note">В исходной презентации на слайде 16 отдельно приведена амортизация двух единиц основного оборудования — 44 740,30 ₽ в год. В общем выводе и сводной таблице девяти объектов указано 63 481,58 ₽ в год.</div>
+<h3 style="margin:30px 0 12px">Использование сушильного шкафа</h3><div class="grid two">
+<div class="card"><h3>По времени — 100%</h3><div class="track" style="height:16px;margin:15px 0"><div class="fill" style="width:100%"></div></div><p>8 часов за смену, 160 часов в месяц, 1 920 часов в год. Резерв времени в рамках смены отсутствует.</p></div>
+<div class="card"><h3>По массе на старте — 35,42%</h3><div class="track" style="height:16px;margin:15px 0"><div class="fill" style="width:35.42%"></div></div><p>Фактическая загрузка 21,25 кг при нормативе 60 кг за смену. При целевом выпуске — 53,13 кг, или 88,54%.</p></div>
+</div>
+<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Показатель</th><th>Старт</th><th>Цель</th></tr></thead><tbody>
+<tr><td>Фондоотдача</td><td>4,44 руб./руб.</td><td>11,09 руб./руб.</td></tr><tr><td>Фондоёмкость</td><td>0,225 руб./руб.</td><td>0,090 руб./руб.</td></tr><tr><td>Фондовооружённость</td><td>163 969,57 ₽/чел.</td><td>163 969,57 ₽/чел.</td></tr><tr><td>Рентабельность ОПФ</td><td>−290,03%</td><td>106,20%</td></tr><tr><td>Производительность труда</td><td>727 380 ₽/чел.</td><td>1 818 450 ₽/чел.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="working"><div class="section-head"><div><div class="tag">05 / Оборотные средства</div><h2>Сырьё, запасы и оборачиваемость</h2></div><p>Расчёты показывают структуру затрат на упаковку, состав оборотных средств и финансовый резерв при ускорении оборота.</p></div>
+<div class="grid">
+<div class="card"><div class="number">МАТЕРИАЛЬНЫЕ ЗАТРАТЫ</div><div class="big">45,96 ₽</div><p>На одну упаковку сухой смеси массой 100 г</p></div>
+<div class="card"><div class="number">СТАРТОВЫЙ ВЫПУСК</div><div class="big">1 000 уп.</div><p>45 960 ₽ материалов в месяц</p></div>
+<div class="card"><div class="number">ЦЕЛЕВОЙ ВЫПУСК</div><div class="big">2 500 уп.</div><p>114 900 ₽ материалов в месяц</p></div>
+</div>
+<div class="split" style="margin-top:16px"><div class="card"><h3>Затраты на одну упаковку</h3>
+<div class="statline"><span>Яблоки</span><b>14,17 ₽</b></div><div class="statline"><span>Груши</span><b>10,63 ₽</b></div><div class="statline"><span>Сливы</span><b>7,08 ₽</b></div><div class="statline"><span>Ягоды</span><b>7,08 ₽</b></div><div class="statline"><span>Пакет</span><b>5,00 ₽</b></div><div class="statline"><span>Этикетка</span><b>2,00 ₽</b></div><div class="statline"><b>Итого</b><b>45,96 ₽</b></div></div>
+<div class="card"><h3>Структура оборотных средств</h3><div class="barlist" style="margin-top:16px">
+<div class="barrow"><span>Готовая продукция</span><div class="track"><div class="fill" style="width:52.87%"></div></div><b>52,87%</b></div>
+<div class="barrow"><span>Дебиторская задолженность</span><div class="track"><div class="fill" style="width:19.18%"></div></div><b>19,18%</b></div>
+<div class="barrow"><span>Производственные запасы</span><div class="track"><div class="fill" style="width:12.12%"></div></div><b>12,12%</b></div>
+<div class="barrow"><span>Денежные средства</span><div class="track"><div class="fill" style="width:10.55%"></div></div><b>10,55%</b></div>
+<div class="barrow"><span>НЗП</span><div class="track"><div class="fill" style="width:5.29%"></div></div><b>5,29%</b></div>
+</div><div class="note">Среднегодовые оборотные средства — <strong>94 809,47 ₽</strong>. Фонды обращения составляют 82,59%.</div></div></div>
+<div class="grid two" style="margin-top:16px"><div class="card"><div class="number">ОБОРАЧИВАЕМОСТЬ</div><div class="big">15,34 оборота/год</div><p>Продолжительность одного оборота — около 23,46 дня. Коэффициент закрепления — 0,065.</p></div><div class="card"><div class="number">РЕЗЕРВ УСКОРЕНИЯ</div><div class="big">9 390,18 ₽</div><p>Потенциальное высвобождение средств при оптимизации запасов, НЗП и дебиторской задолженности.</p></div></div>
+<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Мероприятие</th><th>База, ₽</th><th>Снижение</th><th>Высвобождение, ₽</th></tr></thead><tbody>
+<tr><td>Снижение производственных запасов</td><td>11 490,00</td><td>10%</td><td>1 149,00</td></tr><tr><td>Сокращение дебиторской задолженности</td><td>18 184,50</td><td>15%</td><td>2 727,68</td></tr><tr><td>Сокращение незавершённого производства</td><td>5 012,27</td><td>10%</td><td>501,23</td></tr><tr><td>Ускорение отгрузки / снижение запасов готовой продукции</td><td>50 122,70</td><td>10%</td><td>5 012,27</td></tr><tr><td><b>Итого</b></td><td>—</td><td>—</td><td><b>9 390,18</b></td></tr>
+</tbody></table></div>
+<div class="note">Ускорение оборачиваемости на один день, согласно расчёту проекта, обеспечивает высвобождение <strong>4 041 ₽</strong>.</div>
+</section>
+
+<section id="team"><div class="section-head"><div><div class="tag">06 / Персонал и оплата труда</div><h2>Команда небольшого цеха</h2></div><p>В производственной модели задействованы два основных рабочих. Административные и вспомогательные должности отдельно не предусмотрены.</p></div>
+<div class="grid">
+<div class="card"><div class="number">ЧИСЛЕННОСТЬ</div><div class="big">2 человека</div><p>Оба сотрудника — основные производственные рабочие</p></div>
+<div class="card"><div class="number">ФОНД ЗАРПЛАТЫ</div><div class="big">960 000 ₽</div><p>Годовой ФЗП без страховых взносов</p></div>
+<div class="card"><div class="number">ФОТ СО ВЗНОСАМИ</div><div class="big">1 248 000 ₽</div><p>Включая страховые взносы 30%</p></div>
+</div>
+<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Должность</th><th>Кол-во</th><th>Годовая зарплата</th><th>В месяц</th><th>В час</th></tr></thead><tbody>
+<tr><td>Оператор подготовки и сушки</td><td>1</td><td>504 000 ₽</td><td>42 000 ₽</td><td>262,50 ₽</td></tr><tr><td>Оператор фасовки</td><td>1</td><td>456 000 ₽</td><td>38 000 ₽</td><td>237,50 ₽</td></tr><tr><td><b>Итого / среднее</b></td><td><b>2</b></td><td><b>960 000 ₽</b></td><td><b>40 000 ₽</b></td><td><b>250 ₽</b></td></tr>
+</tbody></table></div>
+<div class="note">Отклонение фактического фонда оплаты труда от планового бюджета в презентации — <strong>0 ₽ (0%)</strong>.</div>
+</section>
+
+<section id="conclusion"><div class="section-head"><div><div class="tag">07 / Итоги</div><h2>Что показывает модель</h2></div><p>Ключевые результаты проекта собраны в одном месте — от стоимости производственной базы до возможностей высвобождения оборотных средств.</p></div>
+<div class="grid two">
+<div class="card"><div class="number">ПРОИЗВОДСТВЕННЫЙ ПОТЕНЦИАЛ</div><h3>Есть резерв интенсивной загрузки</h3><p>По времени сушильный шкаф используется полностью, но стартовая загрузка по массе составляет 35,42%. Рост возможен за счёт более полной загрузки лотков.</p></div>
+<div class="card"><div class="number">ЭКОНОМИКА</div><h3>Улучшение при выходе на целевой выпуск</h3><p>В расчётах фондоотдача растёт с 4,44 до 11,09 руб./руб., а рентабельность ОПФ — с −290,03% до 106,20%.</p></div>
+<div class="card"><div class="number">ОБОРОТНЫЕ СРЕДСТВА</div><h3>Запасы и расчёты — зона внимания</h3><p>В структуре оборотных средств преобладает готовая продукция (52,87%) и дебиторская задолженность (19,18%).</p></div>
+<div class="card"><div class="number">ФИНАНСОВЫЙ РЕЗЕРВ</div><h3>9 390,18 ₽ потенциального высвобождения</h3><p>Резерв связан с оптимизацией запасов, незавершённого производства и дебиторской задолженности.</p></div>
+</div>
+<div class="hero" style="margin-top:20px;padding:34px 38px;border-radius:22px"><div class="eyebrow">Итоговый вывод</div><h2 style="font-size:clamp(26px,4vw,38px);max-width:850px;margin:10px 0">Устойчивость модели зависит от выхода на целевой объём и управления оборотными средствами.</h2><p>Ускорение оборачиваемости на один день даёт расчётное высвобождение 4 041 ₽; общий резерв оптимизации — 9 390,18 ₽.</p></div>
+</section>
+
+<section id="appendix"><div class="section-head"><div><div class="tag">Материалы проекта</div><h2>Исходная презентация</h2></div><p>Для проверки подробных инвентарных карточек, промежуточных расчётов и исходных слайдов сохранён оригинальный PDF.</p></div>
+<div class="card"><h3>Кейс №3 — 31 страница</h3><p>Полный исходный файл без изменений.</p><div class="actions"><a class="btn" href="project.pdf" target="_blank">Открыть PDF ↗</a><a class="btn" style="background:var(--pale);color:var(--blue)" href="project.pdf" download>Скачать PDF ↓</a></div></div></section>
+<footer class="footer"><span>Кейс №3 · Производство сухой компотной смеси · Тюмень, 2026</span><span>Бизнес-статистика + Логистика · Мен24.01</span></footer>
+</main>
+</body></html>
